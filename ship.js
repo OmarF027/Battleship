@@ -1,14 +1,14 @@
 export default class Ship {
   constructor(length) {
     this.length = length;
-    this.hits = 0;
+    this.hitsAt = {}; 
   }
 
-  hit() {
-    this.hits++;
+  hit(x, y) {
+    this.hitsAt[`${x},${y}`] = true;
   }
 
   isSunk() {
-    return this.hits >= this.length;
+    return Object.keys(this.hitsAt).length >= this.length;
   }
 }
