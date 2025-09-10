@@ -3,6 +3,8 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center; /* centra verticalmente */
+  min-height: 100vh; /* occupa tutta l’altezza dello schermo */
   background-color: #0d1117;
   color: #c9d1d9;
   margin: 0;
@@ -101,4 +103,46 @@ h1 {
 
 .reset-btn:hover {
   background-color: #58a6ff;
+}
+
+/* Media query per dispositivi mobili */
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+    justify-content: flex-start; /* spinge tutto un po’ più in alto */
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  .game-container {
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .board-grid {
+    grid-template-columns: repeat(10, 25px);
+    grid-template-rows: repeat(10, 25px);
+    gap: 1px;
+  }
+
+  .cell {
+    width: 25px;
+    height: 25px;
+    font-size: 0.9rem;
+  }
+
+  #message-box {
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .reset-btn {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
 }
